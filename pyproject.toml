@@ -3,9 +3,9 @@ requires = ["setuptools>=61.0", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "mcp-flowise"
-version = "0.1.0"
-description = "MCP integration with the Flowise API for creating predictions and managing chatflows/assistants"
+name = "mcp-cursor-flowiseai"
+version = "1.0.0"
+description = "Comprehensive MCP integration with Flowise API for Cursor IDE - 22 tools for chatflows, RAG systems, variables, and conversation management"
 readme = "README.md"
 authors = [
   { name = "Matthew Hand", email = "matthewhandau@gmail.com" }
@@ -17,7 +17,7 @@ dependencies = [
 ]
 
 [project.scripts]
-mcp-flowise = "mcp_flowise.__main__:main"
+mcp-cursor-flowiseai = "mcp_flowise.__main__:main"
 
 [dependency-groups]
 dev = [
