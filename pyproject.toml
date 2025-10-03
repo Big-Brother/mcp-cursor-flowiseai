@@ -17,7 +17,7 @@ dependencies = [
 ]
 
 [project.scripts]
-mcp-cursor-flowiseai = "mcp_flowise.__main__:main"
+mcp-cursor-flowiseai = "mcp_cursor_flowiseai.__main__:main"
 
 [dependency-groups]
 dev = [
@@ -25,4 +25,4 @@ dev = [
 ]
 
 [tool.setuptools.packages]
-find = {include = ["mcp_flowise", "mcp_flowise.*"]}
+find = {include = ["mcp_cursor_flowiseai", "mcp_cursor_flowiseai.*"]}

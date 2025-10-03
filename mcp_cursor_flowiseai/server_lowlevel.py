@@ -21,7 +21,7 @@ from mcp import types
 from mcp.server.lowlevel import Server
 from mcp.server.models import InitializationOptions
 from mcp.server.stdio import stdio_server
-from mcp_flowise.utils import (
+from mcp_cursor_flowiseai.utils import (
     flowise_predict,
     fetch_chatflows,
     normalize_tool_name,

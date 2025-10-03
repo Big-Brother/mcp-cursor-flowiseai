@@ -1,5 +1,5 @@
 """
-Entry point for the mcp_flowise package.
+Entry point for the mcp_cursor_flowiseai package.
 
 This script determines which server to run based on the presence of 
 the FLOWISE_SIMPLE_MODE environment variable:
@@ -10,15 +10,15 @@ the FLOWISE_SIMPLE_MODE environment variable:
 import os
 import sys
 from dotenv import load_dotenv
-from mcp_flowise.utils import setup_logging
-from mcp_flowise.utils import fetch_chatflows
+from mcp_cursor_flowiseai.utils import setup_logging
+from mcp_cursor_flowiseai.utils import fetch_chatflows
 
 # Load environment variables from .env if present
 load_dotenv()
 
 def main():
     """
-    Main entry point for the mcp_flowise package.
+    Main entry point for the mcp_cursor_flowiseai package.
 
     Depending on the FLOWISE_SIMPLE_MODE environment variable, this function
     launches either:
@@ -29,7 +29,7 @@ def main():
     DEBUG = os.getenv("DEBUG", "").lower() in ("true", "1", "yes")
     logger = setup_logging(debug=DEBUG)
 
-    logger.debug("Starting mcp_flowise package entry point.")
+    logger.debug("Starting mcp_cursor_flowiseai package entry point.")
 
     chatflows = fetch_chatflows()
     logger.debug(f"Available chatflows: {chatflows}")
@@ -38,11 +38,11 @@ def main():
     FLOWISE_SIMPLE_MODE = os.getenv("FLOWISE_SIMPLE_MODE", "true").lower() not in ("false", "0", "no")
     if FLOWISE_SIMPLE_MODE:
         logger.debug("FLOWISE_SIMPLE_MODE is enabled. Launching FastMCP Server.")
-        from mcp_flowise.server_fastmcp import run_simple_server
+        from mcp_cursor_flowiseai.server_fastmcp import run_simple_server
         selected_server = run_simple_server
     else:
         logger.debug("FLOWISE_SIMPLE_MODE is disabled. Launching Low-Level Server.")
-        from mcp_flowise.server_lowlevel import run_server
+        from mcp_cursor_flowiseai.server_lowlevel import run_server
         selected_server = run_server
 
     # Run the selected server

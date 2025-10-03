@@ -1,12 +1,12 @@
 import os
 import unittest
 from unittest.mock import patch
-from mcp_flowise.utils import filter_chatflows
+from mcp_cursor_flowiseai.utils import filter_chatflows
 
 
 class TestChatflowFilters(unittest.TestCase):
     """
-    Unit tests for chatflow filtering logic in mcp_flowise.utils.
+    Unit tests for chatflow filtering logic in mcp_cursor_flowiseai.utils.
     """
 
     def setUp(self):

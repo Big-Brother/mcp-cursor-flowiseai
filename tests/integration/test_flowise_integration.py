@@ -5,7 +5,7 @@ These tests will run conditionally if the required environment variables are con
 
 import os
 import unittest
-from mcp_flowise.utils import fetch_chatflows, flowise_predict
+from mcp_cursor_flowiseai.utils import fetch_chatflows, flowise_predict
 
 
 class IntegrationTests(unittest.TestCase):

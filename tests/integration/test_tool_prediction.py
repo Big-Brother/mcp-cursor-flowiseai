@@ -1,6 +1,6 @@
 import unittest
 import os
-from mcp_flowise.utils import flowise_predict
+from mcp_cursor_flowiseai.utils import flowise_predict
 
 class TestToolPrediction(unittest.TestCase):
     """

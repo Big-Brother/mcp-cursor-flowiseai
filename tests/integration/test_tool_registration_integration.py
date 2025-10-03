@@ -1,7 +1,7 @@
 import os
 import unittest
 import asyncio
-from mcp_flowise.server_lowlevel import run_server
+from mcp_cursor_flowiseai.server_lowlevel import run_server
 from mcp import types
 from multiprocessing import Process
 from time import sleep

@@ -1,5 +1,5 @@
 """
-Utility functions for mcp_flowise, including logging setup, chatflow filtering, and Flowise API interactions.
+Utility functions for mcp_cursor_flowiseai, including logging setup, chatflow filtering, and Flowise API interactions.
 
 This module centralizes shared functionality such as:
 1. Logging configuration for consistent log output across the application.

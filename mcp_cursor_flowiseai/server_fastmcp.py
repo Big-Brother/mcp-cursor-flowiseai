@@ -1,5 +1,5 @@
 """
-Provides the FastMCP server logic for mcp_flowise.
+Provides the FastMCP server logic for mcp_cursor_flowiseai.
 
 This server exposes a limited set of tools (list_chatflows, create_prediction)
 and uses environment variables to determine the chatflow or assistant configuration.
@@ -9,7 +9,7 @@ import os
 import sys
 import json
 from mcp.server.fastmcp import FastMCP
-from mcp_flowise.utils import flowise_predict, fetch_chatflows, redact_api_key, setup_logging
+from mcp_cursor_flowiseai.utils import flowise_predict, fetch_chatflows, redact_api_key, setup_logging
 
 # Environment variables
 FLOWISE_API_KEY = os.getenv("FLOWISE_API_KEY", "")
@@ -114,7 +114,7 @@ def create_chatflow(*, name: str, description: str = "", flow_data: str = "{}") 
     logger.debug(f"create_chatflow called with name={name}, description={description}")
     
     try:
-        from mcp_flowise.utils import create_flowise_chatflow
+        from mcp_cursor_flowiseai.utils import create_flowise_chatflow
         result = create_flowise_chatflow(name, description, flow_data)
         logger.debug(f"Create chatflow result: {result}")
         return result
@@ -140,7 +140,7 @@ def update_chatflow(*, chatflow_id: str, name: str = None, description: str = No
     logger.debug(f"update_chatflow called with chatflow_id={chatflow_id}")
     
     try:
-        from mcp_flowise.utils import update_flowise_chatflow
+        from mcp_cursor_flowiseai.utils import update_flowise_chatflow
         result = update_flowise_chatflow(chatflow_id, name, description, flow_data)
         logger.debug(f"Update chatflow result: {result}")
         return result
@@ -163,7 +163,7 @@ def delete_chatflow(*, chatflow_id: str) -> str:
     logger.debug(f"delete_chatflow called with chatflow_id={chatflow_id}")
     
     try:
-        from mcp_flowise.utils import delete_flowise_chatflow
+        from mcp_cursor_flowiseai.utils import delete_flowise_chatflow
         result = delete_flowise_chatflow(chatflow_id)
         logger.debug(f"Delete chatflow result: {result}")
         return result
@@ -186,7 +186,7 @@ def get_chatflow_details(*, chatflow_id: str) -> str:
     logger.debug(f"get_chatflow_details called with chatflow_id={chatflow_id}")
     
     try:
-        from mcp_flowise.utils import get_flowise_chatflow_details
+        from mcp_cursor_flowiseai.utils import get_flowise_chatflow_details
         result = get_flowise_chatflow_details(chatflow_id)
         logger.debug(f"Get chatflow details result: {result}")
         return result
@@ -206,7 +206,7 @@ def list_tools() -> str:
     logger.debug("list_tools called")
     
     try:
-        from mcp_flowise.utils import list_flowise_tools
+        from mcp_cursor_flowiseai.utils import list_flowise_tools
         result = list_flowise_tools()
         logger.debug(f"List tools result: {result}")
         return result
@@ -232,7 +232,7 @@ def create_tool(*, name: str, description: str, schema: str = None, func: str = 
     logger.debug(f"create_tool called with name={name}")
     
     try:
-        from mcp_flowise.utils import create_flowise_tool
+        from mcp_cursor_flowiseai.utils import create_flowise_tool
         result = create_flowise_tool(name, description, schema, func)
         logger.debug(f"Create tool result: {result}")
         return result
@@ -252,7 +252,7 @@ def list_assistants() -> str:
     logger.debug("list_assistants called")
     
     try:
-        from mcp_flowise.utils import list_flowise_assistants
+        from mcp_cursor_flowiseai.utils import list_flowise_assistants
         result = list_flowise_assistants()
         logger.debug(f"List assistants result: {result}")
         return result
@@ -278,7 +278,7 @@ def create_assistant(*, name: str, description: str, model: str = "gpt-4", instr
     logger.debug(f"create_assistant called with name={name}")
     
     try:
-        from mcp_flowise.utils import create_flowise_assistant
+        from mcp_cursor_flowiseai.utils import create_flowise_assistant
         result = create_flowise_assistant(name, description, model, instructions)
         logger.debug(f"Create assistant result: {result}")
         return result
@@ -298,7 +298,7 @@ def list_document_stores() -> str:
     logger.debug("list_document_stores called")
     
     try:
-        from mcp_flowise.utils import list_flowise_document_stores
+        from mcp_cursor_flowiseai.utils import list_flowise_document_stores
         result = list_flowise_document_stores()
         logger.debug(f"List document stores result: {result}")
         return result
@@ -324,7 +324,7 @@ def create_document_store(*, name: str, description: str = "", vector_store_conf
     logger.debug(f"create_document_store called with name={name}")
     
     try:
-        from mcp_flowise.utils import create_flowise_document_store
+        from mcp_cursor_flowiseai.utils import create_flowise_document_store
         result = create_flowise_document_store(name, description, vector_store_config, embedding_config, record_manager_config)
         logger.debug(f"Create document store result: {result}")
         return result
@@ -346,7 +346,7 @@ def get_document_store(*, store_id: str) -> str:
     logger.debug(f"get_document_store called with store_id={store_id}")
     
     try:
-        from mcp_flowise.utils import get_flowise_document_store
+        from mcp_cursor_flowiseai.utils import get_flowise_document_store
         result = get_flowise_document_store(store_id)
         logger.debug(f"Get document store result: {result}")
         return result
@@ -376,7 +376,7 @@ def upsert_document(*, store_id: str, files: str, loader_config: str = "{}", spl
     logger.debug(f"upsert_document called with store_id={store_id}")
     
     try:
-        from mcp_flowise.utils import upsert_flowise_document
+        from mcp_cursor_flowiseai.utils import upsert_flowise_document
         result = upsert_flowise_document(store_id, files, loader_config, splitter_config, embedding_config, vector_store_config, record_manager_config, metadata, replace_existing)
         logger.debug(f"Upsert document result: {result}")
         return result
@@ -399,7 +399,7 @@ def query_document_store(*, store_id: str, query: str) -> str:
     logger.debug(f"query_document_store called with store_id={store_id}, query={query}")
     
     try:
-        from mcp_flowise.utils import query_flowise_document_store
+        from mcp_cursor_flowiseai.utils import query_flowise_document_store
         result = query_flowise_document_store(store_id, query)
         logger.debug(f"Query document store result: {result}")
         return result
@@ -421,7 +421,7 @@ def delete_document_store(*, store_id: str) -> str:
     logger.debug(f"delete_document_store called with store_id={store_id}")
     
     try:
-        from mcp_flowise.utils import delete_flowise_document_store
+        from mcp_cursor_flowiseai.utils import delete_flowise_document_store
         result = delete_flowise_document_store(store_id)
         logger.debug(f"Delete document store result: {result}")
         return result
@@ -441,7 +441,7 @@ def list_variables() -> str:
     logger.debug("list_variables called")
     
     try:
-        from mcp_flowise.utils import list_flowise_variables
+        from mcp_cursor_flowiseai.utils import list_flowise_variables
         result = list_flowise_variables()
         logger.debug(f"List variables result: {result}")
         return result
@@ -465,7 +465,7 @@ def create_variable(*, name: str, value: str = "", var_type: str = "string") -> 
     logger.debug(f"create_variable called with name={name}")
     
     try:
-        from mcp_flowise.utils import create_flowise_variable
+        from mcp_cursor_flowiseai.utils import create_flowise_variable
         result = create_flowise_variable(name, value, var_type)
         logger.debug(f"Create variable result: {result}")
         return result
@@ -490,7 +490,7 @@ def update_variable(*, var_id: str, name: str = None, value: str = None, var_typ
     logger.debug(f"update_variable called with var_id={var_id}")
     
     try:
-        from mcp_flowise.utils import update_flowise_variable
+        from mcp_cursor_flowiseai.utils import update_flowise_variable
         result = update_flowise_variable(var_id, name, value, var_type)
         logger.debug(f"Update variable result: {result}")
         return result
@@ -512,7 +512,7 @@ def delete_variable(*, var_id: str) -> str:
     logger.debug(f"delete_variable called with var_id={var_id}")
     
     try:
-        from mcp_flowise.utils import delete_flowise_variable
+        from mcp_cursor_flowiseai.utils import delete_flowise_variable
         result = delete_flowise_variable(var_id)
         logger.debug(f"Delete variable result: {result}")
         return result
@@ -544,7 +544,7 @@ def list_chat_messages(*, chatflow_id: str, chat_type: str = "INTERNAL", order: 
     logger.debug(f"list_chat_messages called with chatflow_id={chatflow_id}")
     
     try:
-        from mcp_flowise.utils import list_flowise_chat_messages
+        from mcp_cursor_flowiseai.utils import list_flowise_chat_messages
         result = list_flowise_chat_messages(chatflow_id, chat_type, order, chat_id, memory_type, session_id, start_date, end_date, feedback, feedback_type)
         logger.debug(f"List chat messages result: {result}")
         return result
@@ -574,7 +574,7 @@ def delete_chat_messages(*, chatflow_id: str, chat_id: str = None, memory_type: 
     logger.debug(f"delete_chat_messages called with chatflow_id={chatflow_id}")
     
     try:
-        from mcp_flowise.utils import delete_flowise_chat_messages
+        from mcp_cursor_flowiseai.utils import delete_flowise_chat_messages
         result = delete_flowise_chat_messages(chatflow_id, chat_id, memory_type, session_id, chat_type, start_date, end_date, feedback_type, hard_delete)
         logger.debug(f"Delete chat messages result: {result}")
         return result

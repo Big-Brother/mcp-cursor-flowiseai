@@ -1,7 +1,7 @@
 import unittest
 from unittest.mock import patch, Mock
 import requests
-from mcp_flowise.utils import flowise_predict, fetch_chatflows, filter_chatflows, normalize_tool_name
+from mcp_cursor_flowiseai.utils import flowise_predict, fetch_chatflows, filter_chatflows, normalize_tool_name
 
 class TestUtils(unittest.TestCase):
 
