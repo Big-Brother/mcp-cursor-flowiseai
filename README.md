@@ -1,82 +1,110 @@
-# MCP-Cursor-FlowiseAI
+# 🚀 MCP-Cursor-FlowiseAI
 
-[![smithery badge](https://smithery.ai/badge/@matthewhand/mcp-cursor-flowiseai)](https://smithery.ai/server/@matthewhand/mcp-cursor-flowiseai)
+<div align="center">
 
-`MCP-Cursor-FlowiseAI` is a comprehensive Python package implementing a Model Context Protocol (MCP) server that integrates with the Flowise API, specifically designed for seamless Cursor IDE integration. It provides a standardized and flexible way to manage chatflows, create predictions, handle document stores, manage variables, and track chat messages - all from within your Cursor development environment.
+[![GitHub stars](https://img.shields.io/github/stars/Big-Brother/mcp-cursor-flowiseai?style=social)](https://github.com/Big-Brother/mcp-cursor-flowiseai)
+[![GitHub forks](https://img.shields.io/github/forks/Big-Brother/mcp-cursor-flowiseai?style=social)](https://github.com/Big-Brother/mcp-cursor-flowiseai)
+[![GitHub issues](https://img.shields.io/github/issues/Big-Brother/mcp-cursor-flowiseai)](https://github.com/Big-Brother/mcp-cursor-flowiseai/issues)
+[![GitHub license](https://img.shields.io/github/license/Big-Brother/mcp-cursor-flowiseai)](https://github.com/Big-Brother/mcp-cursor-flowiseai/blob/main/LICENSE)
+[![Python 3.12+](https://img.shields.io/badge/python-3.12+-blue.svg)](https://www.python.org/downloads/)
+[![MCP](https://img.shields.io/badge/MCP-1.16.0-green.svg)](https://modelcontextprotocol.io/)
+[![Flowise](https://img.shields.io/badge/Flowise-AI%20Agents-purple.svg)](https://flowiseai.com/)
 
-It supports two operation modes:
+**The Ultimate Flowise AI Integration for Cursor IDE**
 
-- **LowLevel Mode (Default)**: Dynamically registers tools for all chatflows retrieved from the Flowise API.
-- **FastMCP Mode**: Provides comprehensive static tools for complete Flowise management, including RAG systems and dynamic configuration.
+*22 powerful tools for seamless AI-powered development workflows*
 
-<p align="center">
-<img src="https://github.com/user-attachments/assets/d27afb05-c5d3-4cc9-9918-f7be8c715304" alt="Claude Desktop Screenshot">
-</p>
+[📖 Documentation](#-documentation) • [🚀 Quick Start](#-quick-start) • [🛠️ Features](#️-features) • [📦 Installation](#-installation) • [💡 Examples](#-examples)
 
----
-
-## Features
-
-### 🚀 **Comprehensive Flowise Management (22 Tools)**
-- **Chatflow Management**: Create, update, delete, and query chatflows
-- **Prediction Engine**: Send questions to chatflows and get AI responses
-- **Tool Management**: Create and manage custom tools
-- **Assistant Management**: Create and manage AI assistants
-
-### 📚 **RAG System Support**
-- **Document Store Management**: Create, manage, and query document stores
-- **Document Processing**: Upload and process documents with vector search
-- **Knowledge Base Integration**: Perfect for building AI systems with custom knowledge
-
-### 🔧 **Dynamic Configuration**
-- **Variable Management**: Create, update, and manage runtime variables
-- **Dynamic Settings**: Change configuration without restarting flows
-- **Environment Control**: Perfect for multi-environment deployments
-
-### 💬 **Conversation Management**
-- **Chat History**: Track and manage conversation history
-- **Session Management**: Clean up old conversations and manage sessions
-- **Performance Monitoring**: Monitor AI performance and decisions
-
-### 🎯 **Advanced Features**
-- **Dynamic Tool Exposure**: LowLevel mode dynamically creates tools for each chatflow or assistant
-- **Flexible Filtering**: Support for whitelists and blacklists by IDs or names (regex)
-- **MCP Integration**: Integrates seamlessly into MCP workflows
-- **Ollama Support**: Full support for local Ollama models
-
-### 🎯 **Cursor IDE Integration**
-- **Seamless Development**: Built specifically for Cursor IDE workflows
-- **AI-Powered Development**: Integrate Flowise AI agents directly into your coding process
-- **Real-time Collaboration**: Use AI agents to assist with code generation, debugging, and testing
-- **Knowledge Management**: Build and query knowledge bases while coding
-- **Dynamic Configuration**: Adjust AI behavior and settings without leaving your IDE
+</div>
 
 ---
 
-## Installation
+## 🎯 **What is MCP-Cursor-FlowiseAI?**
 
-### Installing via Smithery
+`MCP-Cursor-FlowiseAI` is a **comprehensive Python package** implementing a Model Context Protocol (MCP) server that integrates with the Flowise API, specifically designed for seamless Cursor IDE integration. It provides a standardized and flexible way to manage chatflows, create predictions, handle document stores, manage variables, and track chat messages - all from within your Cursor development environment.
 
-To install MCP-Cursor-FlowiseAI for Claude Desktop automatically via [Smithery](https://smithery.ai/server/@matthewhand/mcp-cursor-flowiseai):
+### 🌟 **Why This Package?**
 
+- **🎯 Built for Cursor**: Specifically designed for Cursor IDE workflows
+- **🚀 22 Powerful Tools**: Complete Flowise management in one package
+- **🤖 AI-Powered Development**: Integrate Flowise AI agents directly into your coding process
+- **📚 RAG System Ready**: Build knowledge bases and query documents
+- **⚡ Real-time**: Dynamic configuration and live AI assistance
+- **🔧 Production Ready**: Comprehensive error handling and validation
+
+### 📝 **Attribution**
+
+This package is based on the original [mcp-flowise](https://github.com/matthewhand/mcp-flowise) by [@matthewhand](https://github.com/matthewhand), significantly enhanced with:
+- **12 additional tools** (22 total vs original 10)
+- **Document store management** for RAG systems
+- **Variable management** for dynamic configuration
+- **Chat message management** for conversation tracking
+- **Cursor IDE optimization** and comprehensive documentation
+
+---
+
+## 🚀 **Quick Start**
+
+### **1. Install via uvx (Recommended)**
 ```bash
-npx -y @smithery/cli install @matthewhand/mcp-cursor-flowiseai --client claude
+uvx --from git+https://github.com/Big-Brother/mcp-cursor-flowiseai mcp-cursor-flowiseai
 ```
 
-### Prerequisites
+### **2. Configure Cursor IDE**
+Add to your Cursor MCP configuration:
+```json
+{
+  "mcpServers": {
+    "mcp-cursor-flowiseai": {
+      "command": "uvx",
+      "args": [
+        "--from",
+        "git+https://github.com/Big-Brother/mcp-cursor-flowiseai",
+        "mcp-cursor-flowiseai"
+      ],
+      "env": {
+        "FLOWISE_API_KEY": "YOUR_FLOWISE_API_KEY_HERE",
+        "FLOWISE_API_ENDPOINT": "http://localhost:3000",
+        "FLOWISE_SIMPLE_MODE": "true"
+      }
+    }
+  }
+}
+```
 
+### **3. Start Building AI Systems**
+```python
+# Create a knowledge base
+create_document_store(name="My Knowledge Base", description="Project documentation")
+
+# Set up dynamic configuration
+create_variable(name="debug_mode", value="true", var_type="boolean")
+
+# Query your knowledge base
+query_document_store(store_id="your-store-id", query="How do I implement authentication?")
+```
+
+**🎉 That's it! You now have 22 powerful tools available in Cursor!**
+
+---
+
+## 📦 **Installation**
+
+### **Prerequisites**
 - Python 3.12 or higher
-- `uvx` package manager
+- Flowise instance running
+- Cursor IDE
 
-### Install and Run via `uvx`
+### **Install and Run via `uvx`**
 
 Confirm you can run the server directly from the GitHub repository using `uvx`:
 
 ```bash
-uvx --from git+https://github.com/matthewhand/mcp-cursor-flowiseai mcp-cursor-flowiseai
+uvx --from git+https://github.com/Big-Brother/mcp-cursor-flowiseai mcp-cursor-flowiseai
 ```
 
-### Adding to Cursor IDE (`mcpServers` Configuration)
+### **Adding to Cursor IDE (`mcpServers` Configuration)**
 
 You can integrate `MCP-Cursor-FlowiseAI` into your Cursor IDE by adding it to the `mcpServers` configuration. Example:
 
@@ -87,7 +115,7 @@ You can integrate `MCP-Cursor-FlowiseAI` into your Cursor IDE by adding it to th
             "command": "uvx",
             "args": [
                 "--from",
-                "git+https://github.com/matthewhand/mcp-cursor-flowiseai",
+                "git+https://github.com/Big-Brother/mcp-cursor-flowiseai",
                 "mcp-cursor-flowiseai"
             ],
             "env": {
@@ -104,11 +132,9 @@ You can integrate `MCP-Cursor-FlowiseAI` into your Cursor IDE by adding it to th
 
 ---
 
-## Modes of Operation
+## 🛠️ **Features**
 
-### 1. FastMCP Mode (Comprehensive Mode)
-
-Enabled by setting `FLOWISE_SIMPLE_MODE=true`. This mode exposes **22 powerful tools**:
+### **22 Powerful Tools:**
 
 #### **Chatflow Management (6 tools):**
 - `list_chatflows` - List all available chatflows
@@ -117,12 +143,6 @@ Enabled by setting `FLOWISE_SIMPLE_MODE=true`. This mode exposes **22 powerful t
 - `delete_chatflow` - Delete chatflows
 - `get_chatflow_details` - Get detailed chatflow info
 - `create_prediction` - Send questions to chatflows
-
-#### **Tool & Assistant Management (4 tools):**
-- `list_tools` - List available tools
-- `create_tool` - Create custom tools
-- `list_assistants` - List available assistants
-- `create_assistant` - Create new assistants
 
 #### **Document Store Management (6 tools):**
 - `list_document_stores` - List all document stores
@@ -138,63 +158,21 @@ Enabled by setting `FLOWISE_SIMPLE_MODE=true`. This mode exposes **22 powerful t
 - `update_variable` - Update variable values
 - `delete_variable` - Remove variables
 
+#### **Tool & Assistant Management (4 tools):**
+- `list_tools` - List available tools
+- `create_tool` - Create custom tools
+- `list_assistants` - List available assistants
+- `create_assistant` - Create new assistants
+
 #### **Chat Message Management (2 tools):**
 - `list_chat_messages` - Get conversation history
 - `delete_chat_messages` - Clear conversation history
 
-<p align="center">
-<img src="https://github.com/user-attachments/assets/0901ef9c-5d56-4f1e-a799-1e5d8e8343bd" alt="FastMCP Mode">
-</p>
-
-### 2. LowLevel Mode (FLOWISE_SIMPLE_MODE=False)
-
-**Features**:
-- Dynamically registers all chatflows as separate tools.
-- Tools are named after chatflow names (normalized).
-- Uses descriptions from the `FLOWISE_CHATFLOW_DESCRIPTIONS` variable, falling back to chatflow names if no description is provided.
-
-**Example**:
-- `my_tool(question: str) -> str` dynamically created for a chatflow.
-
----
-## Running on Windows with `uvx`
-
-If you're using `uvx` on Windows and encounter issues with `--from git+https`, the recommended solution is to clone the repository locally and configure the `mcpServers` with the full path to `uvx.exe` and the cloned repository. Additionally, include `APPDATA`, `LOGLEVEL`, and other environment variables as required.
-
-### Example Configuration for MCP Ecosystem (`mcpServers` on Windows)
-
-```json
-{
-  "mcpServers": {
-    "mcp-cursor-flowiseai": {
-      "command": "C:\\Users\\matth\\.local\\bin\\uvx.exe",
-      "args": [
-        "--from",
-        "C:\\Users\\matth\\downloads\\mcp-cursor-flowiseai",
-        "mcp-cursor-flowiseai"
-      ],
-      "env": {
-        "LOGLEVEL": "ERROR",
-        "APPDATA": "C:\\Users\\matth\\AppData\\Roaming",
-        "FLOWISE_API_KEY": "your-api-key-goes-here",
-        "FLOWISE_API_ENDPOINT": "http://localhost:3000/"
-      }
-    }
-  }
-}
-```
-
-### Notes
-
-- **Full Paths**: Use full paths for both `uvx.exe` and the cloned repository.
-- **Environment Variables**: Point `APPDATA` to your Windows user profile (e.g., `C:\\Users\\<username>\\AppData\\Roaming`) if needed.
-- **Log Level**: Adjust `LOGLEVEL` as needed (`ERROR`, `INFO`, `DEBUG`, etc.).
-
 ---
 
-## Usage Examples
+## 💡 **Usage Examples**
 
-### 🎯 **Cursor IDE Development Workflow**
+### **🎯 Cursor IDE Development Workflow**
 
 ```python
 # Create a knowledge base for your project documentation
@@ -221,7 +199,7 @@ create_assistant(
 )
 ```
 
-### 🎰 **Building a Casino AI System**
+### **🎰 Building a Casino AI System**
 
 ```python
 # Create a knowledge base for casino strategies
@@ -241,7 +219,7 @@ query_document_store(
 )
 ```
 
-### 📚 **Building a RAG System**
+### **📚 Building a RAG System**
 
 ```python
 # Create a document store for your knowledge base
@@ -264,115 +242,62 @@ query_document_store(
 )
 ```
 
-### 🔧 **Dynamic Configuration Management**
-
-```python
-# Create environment-specific variables
-create_variable(name="api_endpoint", value="https://prod.api.com", var_type="string")
-create_variable(name="debug_mode", value="false", var_type="boolean")
-
-# Update configuration at runtime
-update_variable(
-    var_id="your-var-id",
-    value="https://staging.api.com"
-)
-```
-
-### 💬 **Conversation Management**
-
-```python
-# Track conversation history
-list_chat_messages(
-    chatflow_id="your-chatflow-id",
-    order="DESC",
-    session_id="user-session-123"
-)
-
-# Clean up old conversations
-delete_chat_messages(
-    chatflow_id="your-chatflow-id",
-    start_date="2024-01-01",
-    end_date="2024-01-31"
-)
-```
-
 ---
 
-## Environment Variables
+## 🔧 **Environment Variables**
 
-### General
-
+### **General**
 - `FLOWISE_API_KEY`: Your Flowise API Bearer token (**required**).
 - `FLOWISE_API_ENDPOINT`: Base URL for Flowise (default: `http://localhost:3000`).
 
-### LowLevel Mode (Default)
-
-- `FLOWISE_CHATFLOW_DESCRIPTIONS`: Comma-separated list of `chatflow_id:description` pairs. Example:
-  ```
-  FLOWISE_CHATFLOW_DESCRIPTIONS="abc123:Chatflow One,xyz789:Chatflow Two"
-  ```
-
-### FastMCP Mode (`FLOWISE_SIMPLE_MODE=true`)
-
+### **FastMCP Mode (`FLOWISE_SIMPLE_MODE=true`)**
 - `FLOWISE_CHATFLOW_ID`: Single Chatflow ID (optional).
 - `FLOWISE_ASSISTANT_ID`: Single Assistant ID (optional).
 - `FLOWISE_CHATFLOW_DESCRIPTION`: Optional description for the single tool exposed.
 
 ---
 
-## Filtering Chatflows
+## 📚 **Documentation**
 
-Filters can be applied in both modes using the following environment variables:
+- **[CURSOR_SETUP.md](CURSOR_SETUP.md)** - Detailed Cursor IDE integration guide
+- **[CHANGELOG.md](CHANGELOG.md)** - Version history and updates
+- **[cursor-mcp-config-template.json](cursor-mcp-config-template.json)** - Ready-to-use configuration template
 
-- **Whitelist by ID**:  
-  `FLOWISE_WHITELIST_ID="id1,id2,id3"`
-- **Blacklist by ID**:  
-  `FLOWISE_BLACKLIST_ID="id4,id5"`
-- **Whitelist by Name (Regex)**:  
-  `FLOWISE_WHITELIST_NAME_REGEX=".*important.*"`
-- **Blacklist by Name (Regex)**:  
-  `FLOWISE_BLACKLIST_NAME_REGEX=".*deprecated.*"`
+---
 
-> **Note**: Whitelists take precedence over blacklists. If both are set, the most restrictive rule is applied.
+## 🤝 **Contributing**
 
--
-## Security
+We welcome contributions! This package is based on the original [mcp-flowise](https://github.com/matthewhand/mcp-flowise) and has been significantly enhanced.
 
-- **Protect Your API Key**: Ensure the `FLOWISE_API_KEY` is kept secure and not exposed in logs or repositories.
-- **Environment Configuration**: Use `.env` files or environment variables for sensitive configurations.
-
-Add `.env` to your `.gitignore`:
-
+### **Development Setup**
 ```bash
-# .gitignore
-.env
+# Clone the repository
+git clone https://github.com/Big-Brother/mcp-cursor-flowiseai.git
+cd mcp-cursor-flowiseai
+
+# Install in development mode
+pip install -e .
+
+# Run tests
+python -m pytest tests/
 ```
 
 ---
 
-## Troubleshooting
-
-- **Missing API Key**: Ensure `FLOWISE_API_KEY` is set correctly.
-- **Invalid Configuration**: If both `FLOWISE_CHATFLOW_ID` and `FLOWISE_ASSISTANT_ID` are set, the server will refuse to start.
-- **Connection Errors**: Verify `FLOWISE_API_ENDPOINT` is reachable.
-
----
-
-## License
+## 📄 **License**
 
 This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
 
-## TODO
+---
 
-- [x] FastMCP mode with comprehensive tool set
-- [x] LowLevel mode with dynamic tool registration
-- [x] Advanced filtering capabilities
-- [x] Claude desktop integration
-- [x] Assistant management
-- [x] Document store management (RAG system)
-- [x] Variable management for dynamic configuration
-- [x] Chat message management
-- [x] Ollama integration support
-- [ ] Custom node development (Cursor AI bridge)
-- [ ] Advanced flow templates
-- [ ] Multi-agent workflow examples
+## 🆘 **Support**
+
+For support and questions:
+- **GitHub Issues**: [Create an issue](https://github.com/Big-Brother/mcp-cursor-flowiseai/issues)
+- **Original Project**: [mcp-flowise](https://github.com/matthewhand/mcp-flowise) by [@matthewhand](https://github.com/matthewhand)
+
+---
+
+**Built with ❤️ for the Cursor IDE and Flowise AI communities**
+
+*Enhanced from the original [mcp-flowise](https://github.com/matthewhand/mcp-flowise) with 12 additional tools and Cursor IDE optimization*
